@@ -1,0 +1,46 @@
+import 'package:app_kom_lu/W8/1%20-%20START%20CODE/EXERCISE-2/ui/screens/temperature_screen.dart';
+import 'package:flutter/material.dart';
+
+import 'ui/screens/welcome_screen.dart';
+ 
+class TemperatureApp extends StatefulWidget {
+  const TemperatureApp({super.key});
+
+  @override
+  State<TemperatureApp> createState() {
+    return _TemperatureAppState();
+  }
+}
+
+class _TemperatureAppState extends State<TemperatureApp> {
+  String currentScreen = 'welcome';
+  void switchToTemperature() {
+    setState(() {
+      currentScreen = 'temperature';
+    });
+  }
+  @override
+  Widget build(context) {
+    return MaterialApp(
+      home: Scaffold(
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                Color(0xff16C062),
+                Color(0xff00BCDC),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+          ),
+          child: currentScreen == 'welcome' ? WelcomeScreen(onCLick: switchToTemperature,) : TemperatureScreen(),
+        ),
+      ),
+    );
+  }
+}
+
+void main() {
+  runApp(const TemperatureApp());
+}
