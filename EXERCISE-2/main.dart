@@ -11,7 +11,6 @@ class TemperatureApp extends StatefulWidget {
     return _TemperatureAppState();
   }
 }
-
 class _TemperatureAppState extends State<TemperatureApp> {
   String currentScreen = 'welcome';
   void switchToTemperature() {

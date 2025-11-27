@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 
-class TemperatureScreen extends StatelessWidget {
-  TemperatureScreen({super.key});
+class TemperatureScreen extends StatefulWidget {
+  const TemperatureScreen({super.key});
 
+  @override
+  State<TemperatureScreen> createState() => _TemperatureScreenState();
+}
+
+class _TemperatureScreenState extends State<TemperatureScreen> {
   final InputDecoration inputDecoration = InputDecoration(
     enabledBorder: OutlineInputBorder(
       borderSide: const BorderSide(color: Colors.white, width: 1.0),
@@ -11,6 +16,10 @@ class TemperatureScreen extends StatelessWidget {
     hintText: 'Enter a temperature',
     hintStyle: const TextStyle(color: Colors.white),
   );
+
+  String inputValue = '';
+  double? fahrenheit;
+
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +45,17 @@ class TemperatureScreen extends StatelessWidget {
             const Text("Temperature in Degrees:"),
             const SizedBox(height: 10),
             TextField(
+              onChanged: (value) {
+                setState(() {
+                  inputValue = value;
+                  final celsius = double.tryParse(value);
+                  if (celsius != null ) { 
+                    fahrenheit = celsius * 9 / 5 + 32;
+                  }else{
+                    fahrenheit = null;
+                  }
+                });
+              },
               decoration: inputDecoration,
               style: const TextStyle(color: Colors.white),
             ),
@@ -48,7 +68,9 @@ class TemperatureScreen extends StatelessWidget {
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Text('test'),
+              child:  Text(
+                fahrenheit != null ? fahrenheit!.toStringAsFixed(2) : '',
+              ),
             ),
           ],
         ),
